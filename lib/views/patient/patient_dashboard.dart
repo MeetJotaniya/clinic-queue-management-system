@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import '../../controllers/auth_controller.dart';
 import '../../controllers/patient_controller.dart';
 import '../../routes/app_routes.dart';
+import '../../utils/app_colors.dart';
 
 class PatientDashboard extends StatelessWidget {
   const PatientDashboard({super.key});
@@ -15,10 +16,8 @@ class PatientDashboard extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text('Hello, ${auth.user.value?.name ?? ''}'),
-        backgroundColor: Colors.teal,
-        foregroundColor: Colors.white,
         actions: [
-          IconButton(icon: const Icon(Icons.logout), onPressed: auth.logout),
+          IconButton(icon: const Icon(Icons.logout_rounded), onPressed: auth.logout),
         ],
       ),
       body: Obx(() => RefreshIndicator(
@@ -30,27 +29,27 @@ class PatientDashboard extends StatelessWidget {
                   children: [
                     Expanded(
                       child: _actionCard(
-                        icon: Icons.add_circle_outline,
+                        icon: Icons.calendar_month_rounded,
                         label: 'Book Appointment',
-                        color: const Color(0xFF3B82F6),
+                        color: AppColors.primary,
                         onTap: () => Get.toNamed(AppRoutes.bookAppointment),
                       ),
                     ),
                     const SizedBox(width: 12),
                     Expanded(
                       child: _actionCard(
-                        icon: Icons.medication_outlined,
+                        icon: Icons.medication_rounded,
                         label: 'My Prescriptions',
-                        color: Colors.green,
+                        color: AppColors.patient,
                         onTap: () => Get.toNamed(AppRoutes.myPrescriptions),
                       ),
                     ),
                     const SizedBox(width: 12),
                     Expanded(
                       child: _actionCard(
-                        icon: Icons.assignment_outlined,
+                        icon: Icons.folder_open_rounded,
                         label: 'My Reports',
-                        color: Colors.orange,
+                        color: AppColors.receptionist,
                         onTap: () => Get.toNamed(AppRoutes.myReports),
                       ),
                     ),
@@ -66,7 +65,8 @@ class PatientDashboard extends StatelessWidget {
                   const Center(
                       child: Padding(
                     padding: EdgeInsets.all(32),
-                    child: Text('No appointments yet', style: TextStyle(color: Colors.grey)),
+                    child: Text('No appointments yet',
+                        style: TextStyle(color: Colors.grey)),
                   ))
                 else
                   ...controller.appointments.map((a) => Card(
@@ -74,16 +74,15 @@ class PatientDashboard extends StatelessWidget {
                           leading: CircleAvatar(
                             backgroundColor: _statusColor(a.status),
                             child: Text('${a.queueEntry?.tokenNumber ?? '-'}',
-                                style: const TextStyle(color: Colors.white, fontSize: 12)),
+                                style: const TextStyle(
+                                    color: Colors.white, fontSize: 12)),
                           ),
                           title: Text('${a.appointmentDate}  ${a.timeSlot}'),
                           subtitle: Text(
                               'Status: ${a.status}  |  Queue: ${a.queueEntry?.status ?? 'N/A'}'),
                           trailing: const Icon(Icons.chevron_right),
-                          onTap: () {
-                            Get.toNamed(AppRoutes.appointmentDetail,
-                                arguments: a.id);
-                          },
+                          onTap: () => Get.toNamed(AppRoutes.appointmentDetail,
+                              arguments: a.id),
                         ),
                       )),
               ],
@@ -92,11 +91,12 @@ class PatientDashboard extends StatelessWidget {
     );
   }
 
-  Widget _actionCard(
-      {required IconData icon,
-      required String label,
-      required Color color,
-      required VoidCallback onTap}) {
+  Widget _actionCard({
+    required IconData icon,
+    required String label,
+    required Color color,
+    required VoidCallback onTap,
+  }) {
     return GestureDetector(
       onTap: onTap,
       child: Card(
@@ -119,13 +119,13 @@ class PatientDashboard extends StatelessWidget {
   Color _statusColor(String status) {
     switch (status) {
       case 'done':
-        return Colors.green;
+        return AppColors.done;
       case 'in_progress':
-        return Colors.orange;
+        return AppColors.inProgress;
       case 'cancelled':
-        return Colors.red;
+        return AppColors.cancelled;
       default:
-        return Colors.blue;
+        return AppColors.waiting;
     }
   }
 }

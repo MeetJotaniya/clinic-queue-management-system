@@ -2,24 +2,21 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../controllers/auth_controller.dart';
 import '../../controllers/receptionist_controller.dart';
+import '../../utils/app_colors.dart';
 
 class ReceptionistDashboard extends StatelessWidget {
   const ReceptionistDashboard({super.key});
-
 
   @override
   Widget build(BuildContext context) {
     final controller = Get.put(ReceptionistController());
     final auth = Get.find<AuthController>();
 
-
     return Scaffold(
       appBar: AppBar(
         title: const Text('Queue Management'),
-        backgroundColor: Colors.teal,
-        foregroundColor: Colors.white,
         actions: [
-          IconButton(icon: const Icon(Icons.logout), onPressed: auth.logout),
+          IconButton(icon: const Icon(Icons.logout_rounded), onPressed: auth.logout),
         ],
       ),
       body: Column(
@@ -29,7 +26,7 @@ class ReceptionistDashboard extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
                 child: Row(
                   children: [
-                    const Icon(Icons.calendar_today, color: Color(0xFF3B82F6)),
+                    const Icon(Icons.calendar_month_rounded, color: AppColors.accent),
                     const SizedBox(width: 8),
                     Text(controller.formattedDate,
                         style: const TextStyle(fontWeight: FontWeight.w600)),
@@ -74,7 +71,8 @@ class ReceptionistDashboard extends StatelessWidget {
                               backgroundColor: _statusColor(q.status),
                               child: Text('${q.tokenNumber}',
                                   style: const TextStyle(
-                                      color: Colors.white, fontWeight: FontWeight.bold)),
+                                      color: Colors.white,
+                                      fontWeight: FontWeight.bold)),
                             ),
                             const SizedBox(width: 12),
                             Expanded(
@@ -82,7 +80,8 @@ class ReceptionistDashboard extends StatelessWidget {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(q.patientName ?? 'Patient',
-                                      style: const TextStyle(fontWeight: FontWeight.bold)),
+                                      style: const TextStyle(
+                                          fontWeight: FontWeight.bold)),
                                   if (q.patientPhone != null)
                                     Text(q.patientPhone!,
                                         style: const TextStyle(
@@ -114,44 +113,59 @@ class ReceptionistDashboard extends StatelessWidget {
     );
   }
 
-
   Widget _actionButtons(String status, int id, ReceptionistController ctrl) {
     if (status == 'waiting') {
       return Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          TextButton(
+          OutlinedButton.icon(
+            icon: const Icon(Icons.phone_forwarded_rounded, size: 16),
+            label: const Text('Call'),
+            style: OutlinedButton.styleFrom(
+              foregroundColor: AppColors.primary,
+              side: const BorderSide(color: AppColors.primary),
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+            ),
             onPressed: () => ctrl.updateStatus(id, 'in-progress'),
-            child: const Text('Call'),
           ),
-          TextButton(
+          const SizedBox(width: 4),
+          OutlinedButton.icon(
+            icon: const Icon(Icons.skip_next_rounded, size: 16),
+            label: const Text('Skip'),
+            style: OutlinedButton.styleFrom(
+              foregroundColor: AppColors.skipped,
+              side: const BorderSide(color: AppColors.skipped),
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+            ),
             onPressed: () => ctrl.updateStatus(id, 'skipped'),
-            style: TextButton.styleFrom(foregroundColor: Colors.red),
-            child: const Text('Skip'),
           ),
         ],
       );
     } else if (status == 'in_progress') {
-      return TextButton(
+      return OutlinedButton.icon(
+        icon: const Icon(Icons.check_circle_outline_rounded, size: 16),
+        label: const Text('Done'),
+        style: OutlinedButton.styleFrom(
+          foregroundColor: AppColors.done,
+          side: const BorderSide(color: AppColors.done),
+          padding: const EdgeInsets.symmetric(horizontal: 8),
+        ),
         onPressed: () => ctrl.updateStatus(id, 'done'),
-        style: TextButton.styleFrom(foregroundColor: Colors.green),
-        child: const Text('Done'),
       );
     }
     return const SizedBox.shrink();
   }
 
-
   Color _statusColor(String status) {
     switch (status) {
       case 'waiting':
-        return Colors.blue;
+        return AppColors.waiting;
       case 'in_progress':
-        return Colors.orange;
+        return AppColors.inProgress;
       case 'done':
-        return Colors.green;
+        return AppColors.done;
       case 'skipped':
-        return Colors.red;
+        return AppColors.skipped;
       default:
         return Colors.grey;
     }

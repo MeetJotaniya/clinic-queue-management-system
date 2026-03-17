@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../controllers/patient_controller.dart';
+import '../../utils/app_colors.dart';
 
 class MyReportsView extends StatelessWidget {
   const MyReportsView({super.key});
@@ -14,11 +15,7 @@ class MyReportsView extends StatelessWidget {
     });
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('My Reports'),
-        backgroundColor: Colors.teal,
-        foregroundColor: Colors.white,
-      ),
+      appBar: AppBar(title: const Text('My Reports')),
       body: Obx(() {
         if (controller.isLoading.value) {
           return const Center(child: CircularProgressIndicator());
@@ -38,8 +35,15 @@ class MyReportsView extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Appointment #${r.appointmentId}',
-                        style: const TextStyle(fontWeight: FontWeight.bold)),
+                    Row(
+                      children: [
+                        const Icon(Icons.folder_open_rounded,
+                            color: AppColors.receptionist, size: 18),
+                        const SizedBox(width: 6),
+                        Text('Appointment #${r.appointmentId}',
+                            style: const TextStyle(fontWeight: FontWeight.bold)),
+                      ],
+                    ),
                     const SizedBox(height: 6),
                     _row('Diagnosis', r.diagnosis),
                     if (r.testRecommended != null && r.testRecommended!.isNotEmpty)

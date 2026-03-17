@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../controllers/patient_controller.dart';
+import '../../utils/app_colors.dart';
 
 class AppointmentDetailView extends StatelessWidget {
   const AppointmentDetailView({super.key});
@@ -15,11 +16,7 @@ class AppointmentDetailView extends StatelessWidget {
     });
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Appointment Details'),
-        backgroundColor: Colors.teal,
-        foregroundColor: Colors.white,
-      ),
+      appBar: AppBar(title: const Text('Appointment Details')),
       body: Obx(() {
         if (controller.isLoading.value) {
           return const Center(child: CircularProgressIndicator());
@@ -29,13 +26,13 @@ class AppointmentDetailView extends StatelessWidget {
         return ListView(
           padding: const EdgeInsets.all(16),
           children: [
-            _section('Appointment', [
+            _section('Appointment', Icons.event_rounded, [
               _row('Date', a.appointmentDate),
               _row('Time Slot', a.timeSlot),
               _row('Status', a.status),
             ]),
             if (a.queueEntry != null)
-              _section('Queue', [
+              _section('Queue', Icons.queue_rounded, [
                 _row('Token #', '${a.queueEntry!.tokenNumber}'),
                 _row('Queue Status', a.queueEntry!.status),
               ]),
@@ -45,15 +42,24 @@ class AppointmentDetailView extends StatelessWidget {
     );
   }
 
-  Widget _section(String title, List<Widget> children) => Card(
+  Widget _section(String title, IconData icon, List<Widget> children) => Card(
         margin: const EdgeInsets.only(bottom: 12),
         child: Padding(
           padding: const EdgeInsets.all(16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(title,
-                  style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold)),
+              Row(
+                children: [
+                  Icon(icon, color: AppColors.primary, size: 18),
+                  const SizedBox(width: 6),
+                  Text(title,
+                      style: const TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.bold,
+                          color: AppColors.primary)),
+                ],
+              ),
               const Divider(),
               ...children,
             ],

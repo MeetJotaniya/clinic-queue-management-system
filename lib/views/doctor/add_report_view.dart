@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../controllers/doctor_controller.dart';
+import '../../utils/app_colors.dart';
 
 class AddReportView extends StatelessWidget {
   const AddReportView({super.key});
@@ -14,11 +15,7 @@ class AddReportView extends StatelessWidget {
     final remarksCtrl = TextEditingController();
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text('Report - Appt #$appointmentId'),
-        backgroundColor: Colors.teal,
-        foregroundColor: Colors.white,
-      ),
+      appBar: AppBar(title: Text('Report - Appt #$appointmentId')),
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -26,21 +23,29 @@ class AddReportView extends StatelessWidget {
             TextField(
               controller: diagnosisCtrl,
               decoration: const InputDecoration(
-                  labelText: 'Diagnosis *', border: OutlineInputBorder()),
+                labelText: 'Diagnosis *',
+                prefixIcon: Icon(Icons.medical_information_outlined),
+                border: OutlineInputBorder(),
+              ),
             ),
             const SizedBox(height: 12),
             TextField(
               controller: testCtrl,
               decoration: const InputDecoration(
-                  labelText: 'Test Recommended (optional)',
-                  border: OutlineInputBorder()),
+                labelText: 'Test Recommended (optional)',
+                prefixIcon: Icon(Icons.science_outlined),
+                border: OutlineInputBorder(),
+              ),
             ),
             const SizedBox(height: 12),
             TextField(
               controller: remarksCtrl,
               maxLines: 3,
               decoration: const InputDecoration(
-                  labelText: 'Remarks (optional)', border: OutlineInputBorder()),
+                labelText: 'Remarks (optional)',
+                prefixIcon: Icon(Icons.notes_rounded),
+                border: OutlineInputBorder(),
+              ),
             ),
             const Spacer(),
             Obx(() => SizedBox(
@@ -48,7 +53,7 @@ class AddReportView extends StatelessWidget {
                   height: 48,
                   child: ElevatedButton(
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.black,
+                      backgroundColor: AppColors.primary,
                       foregroundColor: Colors.white,
                     ),
                     onPressed: controller.isLoading.value

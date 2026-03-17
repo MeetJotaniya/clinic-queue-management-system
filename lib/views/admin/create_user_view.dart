@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../controllers/admin_controller.dart';
-
+import '../../utils/app_colors.dart';
 
 class CreateUserView extends StatelessWidget {
   const CreateUserView({super.key});
-
 
   @override
   Widget build(BuildContext context) {
@@ -16,13 +15,8 @@ class CreateUserView extends StatelessWidget {
     final phoneCtrl = TextEditingController();
     final selectedRole = 'patient'.obs;
 
-
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Create User'),
-        backgroundColor: Colors.teal,
-        foregroundColor: Colors.white,
-      ),
+      appBar: AppBar(title: const Text('Create User')),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -30,34 +24,49 @@ class CreateUserView extends StatelessWidget {
             TextField(
               controller: nameCtrl,
               decoration: const InputDecoration(
-                  labelText: 'Full Name', border: OutlineInputBorder()),
+                labelText: 'Full Name',
+                prefixIcon: Icon(Icons.person_outline),
+                border: OutlineInputBorder(),
+              ),
             ),
             const SizedBox(height: 12),
             TextField(
               controller: emailCtrl,
               keyboardType: TextInputType.emailAddress,
               decoration: const InputDecoration(
-                  labelText: 'Email', border: OutlineInputBorder()),
+                labelText: 'Email',
+                prefixIcon: Icon(Icons.alternate_email),
+                border: OutlineInputBorder(),
+              ),
             ),
             const SizedBox(height: 12),
             TextField(
               controller: passCtrl,
               obscureText: true,
               decoration: const InputDecoration(
-                  labelText: 'Password (min 6)', border: OutlineInputBorder()),
+                labelText: 'Password (min 6)',
+                prefixIcon: Icon(Icons.lock_outline),
+                border: OutlineInputBorder(),
+              ),
             ),
             const SizedBox(height: 12),
             TextField(
               controller: phoneCtrl,
               keyboardType: TextInputType.phone,
               decoration: const InputDecoration(
-                  labelText: 'Phone (optional)', border: OutlineInputBorder()),
+                labelText: 'Phone (optional)',
+                prefixIcon: Icon(Icons.phone_outlined),
+                border: OutlineInputBorder(),
+              ),
             ),
             const SizedBox(height: 12),
             Obx(() => DropdownButtonFormField<String>(
                   value: selectedRole.value,
                   decoration: const InputDecoration(
-                      labelText: 'Role', border: OutlineInputBorder()),
+                    labelText: 'Role',
+                    prefixIcon: Icon(Icons.badge_outlined),
+                    border: OutlineInputBorder(),
+                  ),
                   items: ['patient', 'doctor', 'receptionist']
                       .map((r) => DropdownMenuItem(value: r, child: Text(r)))
                       .toList(),
@@ -69,7 +78,7 @@ class CreateUserView extends StatelessWidget {
                   height: 48,
                   child: ElevatedButton(
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.teal,
+                      backgroundColor: AppColors.primary,
                       foregroundColor: Colors.white,
                     ),
                     onPressed: controller.isLoading.value

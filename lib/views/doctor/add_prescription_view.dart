@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../controllers/doctor_controller.dart';
 import '../../models/prescription_model.dart';
+import '../../utils/app_colors.dart';
 
 class AddPrescriptionView extends StatelessWidget {
   const AddPrescriptionView({super.key});
@@ -26,8 +27,6 @@ class AddPrescriptionView extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text('Prescription - Appt #$appointmentId'),
-        backgroundColor: Colors.teal,
-        foregroundColor: Colors.white,
       ),
       body: Obx(() => ListView(
             padding: const EdgeInsets.all(16),
@@ -49,7 +48,8 @@ class AddPrescriptionView extends StatelessWidget {
                                 style: const TextStyle(fontWeight: FontWeight.bold)),
                             if (medicines.length > 1)
                               IconButton(
-                                icon: const Icon(Icons.remove_circle, color: Colors.red),
+                                icon: const Icon(Icons.remove_circle_outline,
+                                    color: Colors.red),
                                 onPressed: () => medicines.removeAt(idx),
                               ),
                           ],
@@ -63,14 +63,14 @@ class AddPrescriptionView extends StatelessWidget {
                         TextField(
                           controller: m['dosage'],
                           decoration: const InputDecoration(
-                              labelText: 'Dosage (e.g. 500mg)',
+                              labelText: 'Dosage',
                               border: OutlineInputBorder()),
                         ),
                         const SizedBox(height: 8),
                         TextField(
                           controller: m['duration'],
                           decoration: const InputDecoration(
-                              labelText: 'Duration (e.g. 5 days)',
+                              labelText: 'Duration (ex : 5 days)',
                               border: OutlineInputBorder()),
                         ),
                       ],
@@ -79,7 +79,7 @@ class AddPrescriptionView extends StatelessWidget {
                 );
               }),
               TextButton.icon(
-                icon: const Icon(Icons.add),
+                icon: const Icon(Icons.add_circle_outline),
                 label: const Text('Add Medicine'),
                 onPressed: addMedicine,
               ),
@@ -97,7 +97,7 @@ class AddPrescriptionView extends StatelessWidget {
                     height: 48,
                     child: ElevatedButton(
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.black,
+                        backgroundColor: AppColors.primary,
                         foregroundColor: Colors.white,
                       ),
                       onPressed: controller.isLoading.value

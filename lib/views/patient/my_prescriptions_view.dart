@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../controllers/patient_controller.dart';
+import '../../utils/app_colors.dart';
 
 class MyPrescriptionsView extends StatelessWidget {
   const MyPrescriptionsView({super.key});
@@ -14,11 +15,7 @@ class MyPrescriptionsView extends StatelessWidget {
     });
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('My Prescriptions'),
-        backgroundColor: Colors.teal,
-        foregroundColor: Colors.white,
-      ),
+      appBar: AppBar(title: const Text('My Prescriptions')),
       body: Obx(() {
         if (controller.isLoading.value) {
           return const Center(child: CircularProgressIndicator());
@@ -51,7 +48,8 @@ class MyPrescriptionsView extends StatelessWidget {
                           padding: const EdgeInsets.symmetric(vertical: 2),
                           child: Row(
                             children: [
-                              const Icon(Icons.medication, size: 16, color: Colors.green),
+                              const Icon(Icons.medication_rounded,
+                                  size: 16, color: AppColors.patient),
                               const SizedBox(width: 6),
                               Expanded(
                                   child: Text(

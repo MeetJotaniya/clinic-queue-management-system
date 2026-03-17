@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import '../../controllers/auth_controller.dart';
 import '../../controllers/doctor_controller.dart';
 import '../../routes/app_routes.dart';
+import '../../utils/app_colors.dart';
 
 class DoctorDashboard extends StatelessWidget {
   const DoctorDashboard({super.key});
@@ -15,12 +16,11 @@ class DoctorDashboard extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: const Text("Today's Queue"),
-        backgroundColor: Colors.teal,
-        foregroundColor: Colors.white,
         actions: [
           IconButton(
-              icon: const Icon(Icons.refresh), onPressed: controller.fetchQueue),
-          IconButton(icon: const Icon(Icons.logout), onPressed: auth.logout),
+              icon: const Icon(Icons.refresh_rounded),
+              onPressed: controller.fetchQueue),
+          IconButton(icon: const Icon(Icons.logout_rounded), onPressed: auth.logout),
         ],
       ),
       body: Obx(() {
@@ -61,16 +61,17 @@ class DoctorDashboard extends StatelessWidget {
                     ),
                     Column(
                       children: [
-                        TextButton(
+                        IconButton(
+                          icon: const Icon(Icons.medication_rounded,
+                              color: AppColors.primary),
                           onPressed: () => Get.toNamed(AppRoutes.addPrescription,
                               arguments: q.appointmentId),
-                          child: const Text('Rx', style: TextStyle(fontSize: 12)),
                         ),
-                        TextButton(
+                        IconButton(
+                          icon: const Icon(Icons.description_rounded,
+                              color: AppColors.accent),
                           onPressed: () => Get.toNamed(AppRoutes.addReport,
                               arguments: q.appointmentId),
-                          style: TextButton.styleFrom(foregroundColor: Colors.orange),
-                          child: const Text('Report', style: TextStyle(fontSize: 12)),
                         ),
                       ],
                     ),
@@ -87,11 +88,11 @@ class DoctorDashboard extends StatelessWidget {
   Color _statusColor(String status) {
     switch (status) {
       case 'waiting':
-        return Colors.blue;
+        return AppColors.waiting;
       case 'in_progress':
-        return Colors.orange;
+        return AppColors.inProgress;
       case 'done':
-        return Colors.green;
+        return AppColors.done;
       default:
         return Colors.grey;
     }

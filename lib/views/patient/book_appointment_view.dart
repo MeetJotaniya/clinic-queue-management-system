@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../controllers/patient_controller.dart';
+import '../../utils/app_colors.dart';
 
 class BookAppointmentView extends StatelessWidget {
   const BookAppointmentView({super.key});
@@ -23,11 +24,7 @@ class BookAppointmentView extends StatelessWidget {
         '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Book Appointment'),
-        backgroundColor: Colors.teal,
-        foregroundColor: Colors.white,
-      ),
+      appBar: AppBar(title: const Text('Book Appointment')),
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -53,7 +50,7 @@ class BookAppointmentView extends StatelessWidget {
                     ),
                     child: Row(
                       children: [
-                        const Icon(Icons.calendar_today, color: Color(0xFF3B82F6)),
+                        const Icon(Icons.calendar_month_rounded, color: AppColors.accent),
                         const SizedBox(width: 10),
                         Text(fmt(selectedDate.value),
                             style: const TextStyle(fontSize: 16)),
@@ -78,7 +75,7 @@ class BookAppointmentView extends StatelessWidget {
                   height: 48,
                   child: ElevatedButton(
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.black,
+                      backgroundColor: AppColors.primary,
                       foregroundColor: Colors.white,
                     ),
                     onPressed: controller.isLoading.value

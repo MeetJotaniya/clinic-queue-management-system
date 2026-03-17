@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import '../../controllers/admin_controller.dart';
 import '../../controllers/auth_controller.dart';
 import '../../routes/app_routes.dart';
+import '../../utils/app_colors.dart';
 
 class AdminDashboard extends StatelessWidget {
   const AdminDashboard({super.key});
@@ -15,11 +16,9 @@ class AdminDashboard extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Admin Dashboard'),
-        backgroundColor: Colors.teal,
-        foregroundColor: Colors.white,
         actions: [
           IconButton(
-            icon: const Icon(Icons.logout),
+            icon: const Icon(Icons.logout_rounded),
             onPressed: auth.logout,
           )
         ],
@@ -54,10 +53,10 @@ class AdminDashboard extends StatelessWidget {
               ),
               const SizedBox(height: 16),
               ElevatedButton.icon(
-                icon: const Icon(Icons.person_add),
+                icon: const Icon(Icons.person_add_alt_1),
                 label: const Text('Create New User'),
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.black,
+                  backgroundColor: AppColors.primary,
                   foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(vertical: 12),
                 ),
@@ -108,11 +107,11 @@ class AdminDashboard extends StatelessWidget {
   Color _roleColor(dynamic role) {
     switch (role) {
       case 'doctor':
-        return Colors.green;
+        return AppColors.doctor;
       case 'receptionist':
-        return Colors.orange;
+        return AppColors.receptionist;
       case 'patient':
-        return Colors.blue;
+        return AppColors.patient;
       default:
         return Colors.grey;
     }
